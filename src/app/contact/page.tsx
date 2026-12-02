@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { OfficeMap } from "@/components/contact/OfficeMap";
 import { Icon } from "@/components/ui/Icon";
 import { RichText } from "@/components/ui/RichText";
 import { Reveal } from "@/components/ui/Reveal";
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const { header, connect, locations, maps } = contactPage;
+  const { header, connect, locations } = contactPage;
   const connectPhones = connectPhoneOrder.map((id) => offices.find((o) => o.id === id)!);
 
   return (
@@ -73,11 +75,15 @@ export default function ContactPage() {
             <ul className={styles.locationCards}>
               {offices.map((o) => (
                 <li key={o.id} className={styles.locationCard}>
-                  <span className={`${styles.iconCircle} ${styles.iconLg}`}>
-                    <Icon name="mapPin" size={22} strokeWidth={1.8} />
-                  </span>
-                  <div>
-                    <h3 className={styles.country}>{o.country}</h3>
+                  <div className={styles.cityPhoto}>
+                    <Image src={o.image.src} alt={o.image.alt} fill sizes="(max-width: 640px) 100vw, 200px" />
+                    <span className={styles.cityName}>{o.map.city}</span>
+                  </div>
+                  <div className={styles.locationBody}>
+                    <h3 className={styles.country}>
+                      <Icon name="mapPin" size={15} strokeWidth={2} />
+                      {o.country}
+                    </h3>
                     <address className={styles.address}>
                       {o.address.map((line, i) => (
                         <span key={i}>
@@ -105,33 +111,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Offices strip */}
-      <section className={styles.maps} aria-labelledby="offices-heading">
-        <div className="section-wrap">
-          <div className={styles.mapsHeader} data-reveal="">
-            <p className="section-eyebrow">{maps.eyebrow}</p>
-            <h2 id="offices-heading" className={styles.colTitle}>
-              {maps.heading}
-            </h2>
-            <p className={styles.mapsSub}>{maps.sub}</p>
-          </div>
-          <ul className={styles.mapGrid}>
-            {offices.map((o) => (
-              <li key={o.id} className={styles.mapCard} data-reveal="stagger">
-                {/* TODO: replace the placeholder with an embedded map or a static map image. */}
-                <div className={styles.mapPlaceholder} aria-hidden="true">
-                  <Icon name="mapPin" size={36} />
-                  <span>{o.map.city}</span>
-                </div>
-                <div className={styles.mapBody}>
-                  <h3>{o.map.title}</h3>
-                  <p>{o.map.address}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <OfficeMap />
 
       <Reveal />
     </>

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { caseStudies, caseStudyPage, formatDate, type CaseStudy, type CaseStudySection } from "@/content/caseStudies";
 import { ArticleBody, articleToc } from "@/components/article/ArticleBody";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Icon } from "@/components/ui/Icon";
 import { CaseStudyCard } from "./CaseStudyCard";
 import { CaseStudyToc } from "./CaseStudyToc";
@@ -272,20 +271,6 @@ export function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }) {
         </section>
       )}
 
-      {d.cta ? (
-        <ConsultationCta
-          content={{
-            heading: [{ text: d.cta.heading }],
-            body: [{ text: d.cta.text }],
-            buttons: [
-              { ...d.cta.primary, variant: "white" },
-              { ...d.cta.secondary, variant: "ghost" },
-            ],
-          }}
-        />
-      ) : (
-        <ConsultationCta />
-      )}
     </>
   );
 }

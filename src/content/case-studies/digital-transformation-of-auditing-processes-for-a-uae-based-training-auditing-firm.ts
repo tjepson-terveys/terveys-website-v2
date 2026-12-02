@@ -132,12 +132,6 @@ const caseStudy: CaseStudy = {
       role: "Operations Director",
       organisation: "UAE Training & Auditing Firm",
     },
-    cta: {
-      heading: "Ready to digitise your audit and inspection workflows?",
-      text: "Talk to our team — we'll walk you through the platform in a 30-minute session.",
-      primary: { label: "Book a Demo →", href: "/contact/" },
-      secondary: { label: "View All Case Studies", href: "/case-studies/" },
-    },
   },
 };
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { StubPage, stubMetadata } from "@/components/layout/StubPage";
 import { ServiceHero } from "@/components/service/ServiceHero";
 import {
@@ -50,7 +49,6 @@ async function ServicePageContent({ params }: { params: PageProps<"/services/[sl
       <ServiceStack stack={detail.stack} />
       <ServicePerspective perspective={detail.perspective} />
       <ServiceRelated related={detail.related} />
-      <ConsultationCta content={detail.cta} />
       <Reveal />
     </>
   );

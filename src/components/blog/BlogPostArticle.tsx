@@ -5,7 +5,6 @@ import { ArticleTile } from "@/components/article/ArticleCards";
 import listing from "@/components/article/Listing.module.css";
 import { CaseStudyToc } from "@/components/caseStudy/CaseStudyToc";
 import cs from "@/components/caseStudy/CaseStudy.module.css";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Icon } from "@/components/ui/Icon";
 import { authorInitials, blogHref, blogIndexPath, blogPostPage, blogPosts, type BlogPost } from "@/content/blog";
 import { site } from "@/content/site";
@@ -142,7 +141,6 @@ export function BlogPostArticle({ post }: { post: BlogPost }) {
         </section>
       )}
 
-      <ConsultationCta />
     </>
   );
 }

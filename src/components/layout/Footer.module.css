@@ -3,6 +3,8 @@
   background: var(--bg-footer);
   color: #fff;
   overflow: hidden;
+  /* Scroll timeline for the parallax hand-over from the CTA above */
+  view-timeline: --footer block;
 }
 
 /* Faint hexagon pattern on the right, fading in from the left */
@@ -430,5 +432,49 @@
 
   .bottom .backToTop {
     margin-left: auto;
+  }
+}
+
+/* ── Parallax hand-over from the CTA (scroll-driven, no JS) ──
+   The footer content rises into place and the hexagon pattern drifts at its own speed. */
+@supports (animation-timeline: view()) {
+  .footer::before {
+    height: calc(100% + 120px);
+    animation: hexDrift linear both;
+    animation-timeline: --footer;
+    animation-range: entry 0% exit 100%;
+  }
+
+  .main > .inner {
+    animation: footerRise linear both;
+    animation-timeline: --footer;
+    animation-range: entry 0% entry 70%;
+  }
+}
+
+@keyframes hexDrift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 -120px;
+  }
+}
+
+@keyframes footerRise {
+  from {
+    translate: 0 90px;
+    opacity: 0.2;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer::before,
+  .main > .inner {
+    animation: none;
   }
 }

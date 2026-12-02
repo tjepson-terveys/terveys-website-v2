@@ -302,20 +302,6 @@ const aiDataPlatforms: ServiceDetail = {
       "revolutionizing-clinical-practice-with-ai-driven-decision-support",
     ],
   },
-
-  cta: {
-    heading: [{ text: "Ready to build" }, { text: "your AI stack?", br: true }],
-    body: [
-      { text: "Talk to our Data & AI team. We'll assess your readiness and map a clear path to " },
-      { text: "production-grade AI", strong: true },
-      { text: " — governed, scalable, and built for your domain." },
-    ],
-    buttons: [
-      { label: "Book a Discovery Call →", href: "/contact/", variant: "white" },
-      { label: "Talk to Sales", href: "/contact/", variant: "ghost" },
-    ],
-    trust: "No commitment · 30-min session",
-  },
 };
 
 export default aiDataPlatforms;

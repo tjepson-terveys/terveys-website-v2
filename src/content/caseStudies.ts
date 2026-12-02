@@ -63,8 +63,6 @@ export type CaseStudyDetail = {
   /** …or free-flowing body blocks (imported pages). */
   body?: ContentBlock[];
   quote?: { text: string; role: string; organisation: string };
-  /** Page-specific call to action. Defaults to the site-wide consultation band. */
-  cta?: { heading: string; text: string; primary: LinkItem; secondary: LinkItem };
 };
 
 export type CaseStudy = {

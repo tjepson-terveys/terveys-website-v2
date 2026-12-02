@@ -9,7 +9,6 @@ import {
   Leadership,
   VisionMission,
 } from "@/components/about/AboutSections";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Reveal } from "@/components/ui/Reveal";
 import { aboutPage } from "@/content/about";
 
@@ -31,7 +30,6 @@ export default function AboutPage() {
       <Clients />
       <Certifications />
       <AboutNotice />
-      <ConsultationCta />
       <Reveal />
     </>
   );

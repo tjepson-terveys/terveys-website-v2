@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ListingHero } from "@/components/article/ListingHero";
 import { NewsIndex } from "@/components/news/NewsIndex";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Reveal } from "@/components/ui/Reveal";
 import { newsIndex, newsIndexPath, newsItems } from "@/content/news";
 
@@ -31,7 +30,6 @@ export default function NewsIndexPage() {
         ]}
       />
       <NewsIndex items={cards} />
-      <ConsultationCta />
       <Reveal />
     </>
   );

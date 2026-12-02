@@ -1,5 +1,4 @@
 import { CaseStudies } from "@/components/home/CaseStudies";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { HealthcareIntro } from "@/components/home/HealthcareIntro";
 import { HealthcareTabs } from "@/components/home/HealthcareTabs";
 import { HeroSlider } from "@/components/home/HeroSlider";
@@ -20,7 +19,6 @@ export default function Home() {
       <HealthcareTabs />
       <CaseStudies />
       <Testimonials />
-      <ConsultationCta />
       <Reveal />
     </>
   );

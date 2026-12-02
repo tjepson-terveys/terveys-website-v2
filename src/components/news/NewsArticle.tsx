@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArticleBody } from "@/components/article/ArticleBody";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { formatNewsDate, newsIndexPath, newsItemPage, newsItems, type NewsItem } from "@/content/news";
 import cs from "@/components/caseStudy/CaseStudy.module.css";
 import { TimelineRow } from "./NewsIndex";
@@ -101,7 +100,6 @@ export function NewsArticle({ item }: { item: NewsItem }) {
         </section>
       )}
 
-      <ConsultationCta />
     </>
   );
 }

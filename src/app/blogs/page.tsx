@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ListingHero } from "@/components/article/ListingHero";
 import { BlogIndex } from "@/components/blog/BlogIndex";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Reveal } from "@/components/ui/Reveal";
 import { blogIndex, blogIndexPath, blogPosts } from "@/content/blog";
 
@@ -39,7 +38,6 @@ export default function BlogIndexPage() {
         ]}
       />
       <BlogIndex posts={cards} />
-      <ConsultationCta />
       <Reveal />
     </>
   );

@@ -52,7 +52,6 @@ export type ServiceDetail = {
     items: Array<{ icon: IconName; tag: string; title: string; text: string; image: ContentImage }>;
   };
   related: { eyebrow: string; heading: string; intro: string; caseStudySlugs: string[] };
-  cta: { heading: Rich; body: Rich; buttons: CtaLink[]; trust?: string };
 };
 
 export type Service = {

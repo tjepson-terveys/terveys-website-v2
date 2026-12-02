@@ -1,0 +1,348 @@
+/* ════════════════════════════════
+   Site-wide call to action — sits directly on top of the footer and shares its dark base,
+   so the two read as one block. The photo fades out towards the bottom edge.
+════════════════════════════════ */
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: calc(var(--section-y) + 8px) var(--gutter) var(--section-y);
+  background: var(--bg-footer);
+  color: #fff;
+}
+
+/* Thin teal hairline along the top edge, glowing from the centre */
+.section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 214, 184, 0.7) 50%, transparent 100%);
+  box-shadow: 0 0 24px 2px rgba(0, 214, 184, 0.35);
+}
+
+/* ── Background layers ── */
+/* Taller than the section so the parallax drift never shows an edge */
+.media {
+  position: absolute;
+  inset: -18% 0;
+  z-index: -3;
+}
+
+.bg {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.55;
+  animation: slowZoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.14) translate3d(-1%, -1%, 0);
+  }
+}
+
+/* Dark overlay: heavier on the left behind the text, and fading fully into the footer colour at the bottom. */
+.shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(4, 7, 12, 0.35) 0%, rgba(4, 7, 12, 0.7) 60%, var(--bg-footer) 100%),
+    linear-gradient(90deg, rgba(4, 7, 12, 0.84) 0%, rgba(4, 7, 12, 0.45) 60%, rgba(4, 7, 12, 0.3) 100%),
+    rgba(4, 40, 46, 0.35);
+}
+
+/* Drifting teal glows */
+/* Glows and the light sweep sit under .shade, so its bottom fade hides them at the footer seam. */
+.glow {
+  position: absolute;
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.glowA {
+  width: 640px;
+  height: 420px;
+  left: -160px;
+  top: -120px;
+  background: radial-gradient(ellipse, rgba(0, 214, 184, 0.45) 0%, transparent 65%);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+
+.glowB {
+  width: 560px;
+  height: 400px;
+  right: -120px;
+  bottom: -60px;
+  background: radial-gradient(ellipse, rgba(0, 214, 184, 0.35) 0%, transparent 65%);
+  animation: drift 20s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(90px, 40px, 0) scale(1.15);
+  }
+}
+
+/* Soft light sweep crossing the section every few seconds */
+.beam {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  z-index: -2;
+  width: 40%;
+  background: linear-gradient(100deg, transparent 0%, rgba(0, 214, 184, 0.22) 45%, rgba(255, 255, 255, 0.14) 50%, rgba(0, 214, 184, 0.22) 55%, transparent 100%);
+  transform: translateX(-120%) skewX(-12deg);
+  animation: sweep 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  55%,
+  100% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+}
+
+/* ── Content ── */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 18px;
+}
+
+.liveDot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-light);
+}
+
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--teal-light);
+  animation: ping 2s ease-out infinite;
+}
+
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+.text h2 {
+  font-size: clamp(36px, 4.4vw, 60px);
+  font-weight: 400;
+  color: #fff;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+}
+
+.accent {
+  color: var(--teal-light);
+}
+
+.body {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 540px;
+  line-height: 1.75;
+}
+
+.body strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal-light);
+  flex-shrink: 0;
+}
+
+/* Scroll-driven entrance where supported (no JS); content is simply visible elsewhere. */
+@supports (animation-timeline: view()) {
+  .text,
+  .btns {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 30%;
+  }
+
+  .btns {
+    animation-range: entry 15% cover 38%;
+  }
+
+  /*
+   * Parallax between the CTA and the footer. Each layer moves at its own speed while the
+   * section crosses the viewport (uses `translate`, so it stacks with the transform animations):
+   *   photo  — slower than the page (feels far away)
+   *   glows  — against the scroll (feel close)
+   *   content — eases up and dims as it leaves, handing over to the footer
+   */
+  .media {
+    animation: parallaxFar linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+
+  .glowA {
+    animation:
+      drift 16s ease-in-out infinite alternate,
+      parallaxNear linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, cover 0% cover 100%;
+  }
+
+  .glowB {
+    animation:
+      drift 20s ease-in-out infinite alternate-reverse,
+      parallaxNearB linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, cover 0% cover 100%;
+  }
+
+  .inner {
+    animation: handOver linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@keyframes parallaxFar {
+  from {
+    translate: 0 -14%;
+  }
+  to {
+    translate: 0 14%;
+  }
+}
+
+@keyframes parallaxNear {
+  from {
+    translate: 0 120px;
+  }
+  to {
+    translate: 0 -160px;
+  }
+}
+
+@keyframes parallaxNearB {
+  from {
+    translate: 0 60px;
+  }
+  to {
+    translate: 0 -220px;
+  }
+}
+
+@keyframes handOver {
+  from {
+    translate: 0 0;
+    opacity: 1;
+  }
+  to {
+    translate: 0 -80px;
+    opacity: 0.25;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .btns {
+    min-width: 0;
+    align-items: stretch;
+    max-width: 360px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg,
+  .glow,
+  .glowA,
+  .glowB,
+  .beam,
+  .media,
+  .inner,
+  .liveDot::after,
+  .text,
+  .btns {
+    animation: none;
+  }
+
+  .beam {
+    display: none;
+  }
+}

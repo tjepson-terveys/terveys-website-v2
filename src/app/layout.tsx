@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteCta } from "@/components/layout/SiteCta";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { contactPage, offices } from "@/content/contact";
 import { site } from "@/content/site";
@@ -78,6 +79,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SkipLink />
         <Header />
         <main id="main">{children}</main>
+        {/* Site-wide call to action, blended into the footer (hidden on Careers) */}
+        <SiteCta />
         <Footer />
       </body>
     </html>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ListingHero } from "@/components/article/ListingHero";
 import { CaseStudyIndex } from "@/components/caseStudy/CaseStudyIndex";
-import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Reveal } from "@/components/ui/Reveal";
 import { caseStudies, caseStudiesIndex, caseStudiesIndexPath, caseStudyCategories } from "@/content/caseStudies";
 
@@ -29,7 +28,6 @@ export default function CaseStudiesIndexPage() {
         ]}
       />
       <CaseStudyIndex caseStudies={published} categories={categories} />
-      <ConsultationCta />
       <Reveal />
     </>
   );

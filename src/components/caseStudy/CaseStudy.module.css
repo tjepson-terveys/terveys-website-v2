@@ -4,20 +4,21 @@
 .header {
   background: var(--bg-dark-intro);
   color: #fff;
-  padding: calc(var(--header-h) + 56px) var(--gutter) 176px;
+  padding: calc(var(--header-h) + 56px) var(--gutter) 88px;
   position: relative;
   overflow: hidden;
 }
 
+/* Soft teal glow + faint grid (same texture as the listing heroes) */
 .header::before {
   content: "";
   position: absolute;
-  top: -240px;
-  right: -160px;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(5, 99, 109, 0.35) 0%, transparent 70%);
+  inset: 0;
+  background:
+    radial-gradient(640px 440px at 88% 0%, rgba(5, 99, 109, 0.45), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
   pointer-events: none;
 }
 
@@ -71,7 +72,7 @@
   font-weight: 400;
   line-height: 1.12;
   letter-spacing: -0.025em;
-  max-width: 920px;
+  max-width: 960px;
   margin-bottom: 20px;
 }
 
@@ -131,6 +132,19 @@
 
 .cover img {
   object-fit: cover;
+}
+
+/* Cover image inside the article, after the opening section: full column width, natural height. */
+.coverFigure {
+  border: 1px solid var(--border);
+  margin-bottom: 44px;
+  overflow: hidden;
+}
+
+.coverImg {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* ════════════════════════════════
@@ -600,15 +614,7 @@
 
 @media (max-width: 640px) {
   .header {
-    padding-bottom: 120px;
-  }
-
-  .coverWrap {
-    margin-top: -80px;
-  }
-
-  .cover {
-    aspect-ratio: 16 / 10;
+    padding-bottom: 72px;
   }
 
   .sidebar,

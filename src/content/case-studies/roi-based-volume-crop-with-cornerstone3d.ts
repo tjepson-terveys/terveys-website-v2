@@ -19,6 +19,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "ROI-Based Volume Editing with Cornerstone3D - Terveystech",
     "cover": {
       "src": "/images/case-studies/roi-based-volume-crop-with-cornerstone3d.png",
+      "width": 990,
+      "height": 556,
       "alt": ""
     },
     "body": [

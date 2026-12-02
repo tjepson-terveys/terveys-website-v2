@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Implementing Federated Authentication for an Airline Client - Terveystech",
     "cover": {
       "src": "/images/case-studies/implementing-federated-authentication-for-an-airline-client.jpg",
+      "width": 1024,
+      "height": 587,
       "alt": ""
     },
     "body": [

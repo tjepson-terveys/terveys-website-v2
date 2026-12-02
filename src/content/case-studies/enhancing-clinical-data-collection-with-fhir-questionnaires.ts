@@ -19,6 +19,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Enhancing Clinical Data Collection with FHIR Questionnaires - Terveystech",
     "cover": {
       "src": "/images/case-studies/enhancing-clinical-data-collection-with-fhir-questionnaires.webp",
+      "width": 515,
+      "height": 515,
       "alt": ""
     },
     "body": [

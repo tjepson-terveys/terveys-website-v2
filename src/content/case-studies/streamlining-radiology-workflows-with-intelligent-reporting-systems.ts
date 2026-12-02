@@ -19,6 +19,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Streamlining Radiology Workflows with Intelligent Reporting Systems - Terveystech",
     "cover": {
       "src": "/images/case-studies/streamlining-radiology-workflows-with-intelligent-reporting-systems.jpg",
+      "width": 552,
+      "height": 800,
       "alt": ""
     },
     "body": [

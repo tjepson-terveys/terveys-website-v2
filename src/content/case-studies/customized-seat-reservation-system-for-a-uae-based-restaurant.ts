@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Customized Seat Reservation System for a UAE-Based Restaurant - Terveystech",
     "cover": {
       "src": "/images/case-studies/customized-seat-reservation-system-for-a-uae-based-restaurant.jpg",
+      "width": 1600,
+      "height": 2133,
       "alt": ""
     },
     "body": [

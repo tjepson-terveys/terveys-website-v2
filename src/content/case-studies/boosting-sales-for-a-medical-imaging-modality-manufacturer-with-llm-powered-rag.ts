@@ -20,6 +20,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Boosting Sales for a Medical Imaging Modality Manufacturer with LLM-powered RAG - Terveystech",
     "cover": {
       "src": "/images/case-studies/boosting-sales-for-a-medical-imaging-modality-manufacturer-with-llm-powered-rag.jpg",
+      "width": 1024,
+      "height": 513,
       "alt": ""
     },
     "body": [

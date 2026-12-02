@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Comprehensive Data Migration to a Data Lake - Terveystech",
     "cover": {
       "src": "/images/case-studies/comprehensive-data-migration-to-a-data-lake.jpg",
+      "width": 768,
+      "height": 513,
       "alt": ""
     },
     "body": [

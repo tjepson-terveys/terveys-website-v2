@@ -27,6 +27,21 @@ export function BlogPostArticle({ post }: { post: BlogPost }) {
     { label: "Facebook", icon: "facebook" as const, href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}` },
     { label: "Email", icon: "mail" as const, href: `mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(url)}` },
   ];
+  // Same treatment as case studies: the cover sits after the introduction, full column width.
+  // Natural aspect ratio — blog covers are often banners with text, so never crop them.
+  const cover = (
+    <figure className={cs.coverFigure}>
+      <Image
+        src={post.image.src}
+        alt={post.image.alt}
+        width={post.image.width}
+        height={post.image.height}
+        sizes="(max-width: 1000px) 100vw, 760px"
+        quality={80}
+        className={cs.coverImg}
+      />
+    </figure>
+  );
   const more = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
@@ -58,25 +73,10 @@ export function BlogPostArticle({ post }: { post: BlogPost }) {
         </div>
       </header>
 
-      <div className={cs.coverWrap}>
-        {/* Natural aspect ratio: blog covers are often banners with text, so never crop them */}
-        <div className={`section-wrap ${styles.cover}`}>
-          <Image
-            src={post.image.src}
-            alt={post.image.alt}
-            width={post.image.width}
-            height={post.image.height}
-            sizes="(max-width: 1320px) 100vw, 1240px"
-            preload
-            quality={80}
-          />
-        </div>
-      </div>
-
       <div className={styles.outer}>
         <div className={`section-wrap ${styles.grid}`}>
           <article className={styles.article}>
-            <ArticleBody blocks={post.body} />
+            <ArticleBody blocks={post.body} afterFirstSection={cover} />
 
             <aside className={styles.authorBox} aria-label={blogPostPage.aboutAuthor}>
               <span className={`${styles.avatar} ${styles.avatarLg}`} aria-hidden="true">

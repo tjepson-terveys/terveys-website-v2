@@ -45,7 +45,8 @@ export type CaseStudyDetail = {
   seoTitle: string;
   /** Summary under the title. */
   lede?: string;
-  cover: ContentImage;
+  /** Intrinsic size — the cover is shown uncropped inside the article. */
+  cover: ContentImage & { width: number; height: number };
   meta?: {
     client: string;
     industry: string;

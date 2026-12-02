@@ -39,21 +39,6 @@
   font-size: 20px;
 }
 
-.cover {
-  position: relative;
-  background: #0b2a30;
-  box-shadow: 0 30px 60px rgba(7, 16, 24, 0.25);
-  overflow: hidden;
-}
-
-.cover img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 620px;
-  object-fit: cover;
-}
-
 .outer {
   padding: 72px var(--gutter) var(--section-y);
 }

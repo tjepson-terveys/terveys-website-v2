@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Simulating Hospital Workflow for Comprehensive Medical Training - Terveystech",
     "cover": {
       "src": "/images/case-studies/simulating-hospital-workflow-for-comprehensive-medical-training.png",
+      "width": 1316,
+      "height": 812,
       "alt": ""
     },
     "body": [

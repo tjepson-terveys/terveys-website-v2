@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Multi-Tenant SaaS Platform for Appointment Scheduling - Terveystech",
     "cover": {
       "src": "/images/case-studies/multi-tenant-saas-platform-for-appointment-scheduling.jpg",
+      "width": 1024,
+      "height": 576,
       "alt": ""
     },
     "body": [

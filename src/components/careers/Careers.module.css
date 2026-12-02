@@ -38,6 +38,71 @@
   margin-bottom: 20px;
 }
 
+.overviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+/* "We're hiring · N open roles" pill above the heading */
+.hiring {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 16px;
+  margin-bottom: 22px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(5, 99, 109, 0.25);
+  background: var(--teal-xlight);
+  color: var(--teal-mid);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s, gap 0.2s;
+}
+
+.hiring:hover {
+  border-color: var(--teal);
+  background: #d4eef1;
+  gap: 14px;
+}
+
+.hiringDot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #12a89a;
+}
+
+.hiringDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #12a89a;
+  animation: hiringPing 2s ease-out infinite;
+}
+
+@keyframes hiringPing {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hiringDot::after {
+    animation: none;
+  }
+}
+
 .overviewPhoto {
   position: relative;
   aspect-ratio: 5 / 4;

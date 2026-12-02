@@ -1,12 +1,7 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  caseStudies,
-  caseStudyPage,
-  formatDate,
-  type CaseStudy,
-  type CaseStudySection,
-} from "@/content/caseStudies";
+import { caseStudies, caseStudyPage, formatDate, type CaseStudy, type CaseStudySection } from "@/content/caseStudies";
 import { ArticleBody, articleToc } from "@/components/article/ArticleBody";
 import { ConsultationCta } from "@/components/home/ConsultationCta";
 import { Icon } from "@/components/ui/Icon";
@@ -104,9 +99,21 @@ export function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }) {
     .filter((cs) => cs.slug !== caseStudy.slug && cs.detail)
     .sort((a, b) => shared(b) - shared(a) || b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 3);
-  const toc = d.sections
-    ? d.sections.map((s) => ({ id: s.id, label: s.label }))
-    : articleToc(d.body ?? []);
+  // Cover sits after the opening (introduction/background) section, at its own aspect ratio.
+  const cover = (
+    <figure className={styles.coverFigure}>
+      <Image
+        src={d.cover.src}
+        alt={d.cover.alt}
+        width={d.cover.width}
+        height={d.cover.height}
+        sizes="(max-width: 1000px) 100vw, 780px"
+        quality={80}
+        className={styles.coverImg}
+      />
+    </figure>
+  );
+  const toc = d.sections ? d.sections.map((s) => ({ id: s.id, label: s.label })) : articleToc(d.body ?? []);
 
   return (
     <>
@@ -146,17 +153,20 @@ export function CaseStudyArticle({ caseStudy }: { caseStudy: CaseStudy }) {
         </div>
       </header>
 
-      <div className={styles.coverWrap}>
-        <div className={`section-wrap ${styles.cover}`}>
-          <Image src={d.cover.src} alt={d.cover.alt} fill sizes="(max-width: 1320px) 100vw, 1240px" preload quality={80} />
-        </div>
-      </div>
-
       {/* ── Article + sidebar ── */}
       <div className={styles.articleOuter}>
         <div className={`section-wrap ${styles.articleGrid}`}>
           <div className={styles.article}>
-            {d.sections ? d.sections.map((s) => <Section key={s.id} section={s} />) : <ArticleBody blocks={d.body ?? []} />}
+            {d.sections ? (
+              d.sections.map((s, i) => (
+                <Fragment key={s.id}>
+                  <Section section={s} />
+                  {i === 0 && cover}
+                </Fragment>
+              ))
+            ) : (
+              <ArticleBody blocks={d.body ?? []} afterFirstSection={cover} />
+            )}
           </div>
 
           <aside className={styles.sidebar} aria-label="Project summary">

@@ -1,4 +1,4 @@
-import type { Rich } from "./types";
+import type { ContentImage, Rich } from "./types";
 
 export type OfficeId = "india" | "japan" | "usa";
 
@@ -11,13 +11,22 @@ export type Office = {
   phone: { display: string; tel: string };
   /** Option label in the "Nearest Office" select. */
   regionLabel: string;
+  /** City photo shown on the location card (same photos as the current terveystech.com/contact/). */
+  image: ContentImage;
   map: {
     city: string;
-    title: string;
-    /** Single-line address for the map card. */
-    address: string;
+    /** Short role shown on the map card, e.g. "Headquarters". */
+    role: string;
+    /** IANA time zone for the live local time. */
+    timeZone: string;
+    /** Abbreviation shown after the time. */
+    zoneLabel: string;
   };
 };
+
+/** Google Maps directions/search link for an office. */
+export const directionsHref = (o: Office) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address.join(" "))}`;
 
 export const contactPage = {
   path: "/contact",
@@ -45,8 +54,11 @@ export const contactPage = {
 
   maps: {
     eyebrow: "Find Us",
-    heading: "Our Offices Around the World",
-    sub: "Three strategic locations to serve our global clients.",
+    heading: "Three offices, one global team",
+    sub: "From Trivandrum to Tokyo to Austin — our teams work across time zones so there's always someone close to you.",
+    mapLabel: "Map showing Terveystech offices in Trivandrum (India), Tokyo (Japan) and Austin (USA)",
+    localTimeLabel: "Local time",
+    directionsLabel: "Get directions",
   },
 };
 
@@ -59,11 +71,8 @@ export const offices: Office[] = [
     address: ["Module No 410, Thejaswini Building,", "Technopark Trivandrum, Kerala, India — 695581"],
     phone: { display: "+91 790 704 0634", tel: "+917907040634" },
     regionLabel: "India — Trivandrum",
-    map: {
-      city: "Trivandrum, India",
-      title: "India HQ",
-      address: "Module No 410, Thejaswini Building, Technopark Trivandrum, Kerala — 695581",
-    },
+    image: { src: "/images/contact/india.png", alt: "Aerial view of Technopark, Trivandrum" },
+    map: { city: "Trivandrum", role: "Headquarters", timeZone: "Asia/Kolkata", zoneLabel: "IST" },
   },
   {
     id: "japan",
@@ -71,11 +80,8 @@ export const offices: Office[] = [
     address: ["4/F East Tower, Otemachi First Square,", "1-5-1 Otemachi, Chiyoda-ku, Tokyo, 100-0004"],
     phone: { display: "090-7847-9743", tel: "+819078479743" },
     regionLabel: "Japan — Tokyo",
-    map: {
-      city: "Tokyo, Japan",
-      title: "Japan Office",
-      address: "4/F East Tower, Otemachi First Square, 1-5-1 Otemachi, Chiyoda-ku, Tokyo 100-0004",
-    },
+    image: { src: "/images/contact/japan.png", alt: "Tokyo skyline at night with Tokyo Tower" },
+    map: { city: "Tokyo", role: "Japan office", timeZone: "Asia/Tokyo", zoneLabel: "JST" },
   },
   {
     id: "usa",
@@ -83,11 +89,9 @@ export const offices: Office[] = [
     address: ["5900 Balcones Drive Ste 100,", "Austin, TX 78731, USA"],
     phone: { display: "(445) 285-2827", tel: "+14452852827" },
     regionLabel: "USA — Austin, TX",
-    map: {
-      city: "Austin, Texas, USA",
-      title: "USA Office",
-      address: "5900 Balcones Drive Ste 100, Austin, TX 78731, USA",
-    },
+    // TODO: this photo (from the current site) is the New York skyline, not Austin — replace with an Austin photo.
+    image: { src: "/images/contact/usa.png", alt: "City skyline across the water" },
+    map: { city: "Austin", role: "USA office", timeZone: "America/Chicago", zoneLabel: "CT" },
   },
 ];
 

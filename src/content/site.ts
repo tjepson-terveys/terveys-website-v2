@@ -14,16 +14,19 @@ export const site = {
   locale: "en",
 
   /**
-   * Logo. Currently a text wordmark.
-   * TODO: supply the real logo. Set `image` (e.g. "/images/logo.svg" placed in /public) and the
-   * Logo component renders it instead of the wordmark.
+   * Logo. The header, mobile menu and footer are all dark, so they use the white logo.
+   * The text wordmark is only a fallback if `image` is ever set to null.
    */
   logo: {
     header: { text: "TERVEYSTECH", accent: "." },
     footer: { before: "t", accent: "·", after: "erveys" },
-    image: null as null | { src: string; width: number; height: number },
-    /** Used by JSON-LD. TODO: replace with the real logo URL. */
-    jsonLdUrl: "/logo-placeholder.png",
+    image: { src: "/images/brand/terveys-logo-white.svg", width: 634, height: 138 } as null | {
+      src: string;
+      width: number;
+      height: number;
+    },
+    /** Used by JSON-LD (search engines show it on light backgrounds, so the dark version). */
+    jsonLdUrl: "/images/brand/terveys-logo-black.svg",
   },
 
   /** TODO: replace /og.png (1200×630 placeholder) with the approved social sharing image. */

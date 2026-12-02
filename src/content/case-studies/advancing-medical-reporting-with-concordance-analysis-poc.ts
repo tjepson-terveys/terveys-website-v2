@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Advancing Medical Reporting with Concordance Analysis POC - Terveystech",
     "cover": {
       "src": "/images/case-studies/advancing-medical-reporting-with-concordance-analysis-poc.jpg",
+      "width": 600,
+      "height": 603,
       "alt": ""
     },
     "body": [

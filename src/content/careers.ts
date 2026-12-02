@@ -31,6 +31,11 @@ export const overview = {
   highlight:
     "As we work with world-class clients, we ground our decisions in humility, humanity and integrity. And transform customer experiences and business practices with a human-centered approach and the power of technology. Every day, we come together to improve the way people work, live and do business all over the world.",
   cta: { label: "Interested? Let's get to know each other", href: "/contact" } satisfies LinkItem,
+  /** "We're hiring" link to the openings section (hidden when there are no open roles). */
+  hiring: {
+    label: (n: number) => `We're hiring · ${n} open ${n === 1 ? "role" : "roles"}`,
+    cta: "View open roles",
+  },
   // TODO: Unsplash placeholder — replace with a photo of the Terveystech team.
   image: { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80", alt: "Team collaborating around a laptop" } satisfies ContentImage,
 };

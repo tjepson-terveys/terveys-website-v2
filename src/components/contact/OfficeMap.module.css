@@ -1,0 +1,343 @@
+/* ════════════════════════════════
+   "Find Us" — dark office map (same dotted map as Careers › Global Presence)
+════════════════════════════════ */
+.section {
+  position: relative;
+  overflow: hidden;
+  padding: var(--section-y) var(--gutter);
+  background: var(--bg-dark-intro);
+  color: #fff;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(700px 480px at 62% 38%, rgba(5, 99, 109, 0.35), transparent 70%),
+    radial-gradient(520px 360px at 10% 100%, rgba(0, 214, 184, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 14px;
+}
+
+.heading {
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sub {
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+}
+
+/* ── Map ── */
+.stage {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.mapWrap {
+  position: relative;
+  padding: 48px 40px 32px;
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.land {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-linecap: round;
+}
+
+.highlight {
+  fill: none;
+  stroke: rgba(0, 214, 184, 0.7);
+  stroke-linecap: round;
+}
+
+.arc {
+  fill: none;
+  stroke: rgba(0, 214, 184, 0.5);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 6;
+  animation: dash 1.6s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.office {
+  transition: opacity 0.3s;
+}
+
+.glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.pin {
+  fill: var(--teal-light);
+  stroke: var(--bg-dark-intro);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s ease;
+}
+
+.pulse {
+  fill: none;
+  stroke: var(--teal-light);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.8s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.label {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 18px));
+  padding: 5px 12px;
+  background: rgba(7, 16, 24, 0.88);
+  border: 1px solid rgba(0, 214, 184, 0.4);
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
+}
+
+/* Hovering/focusing an office card spotlights its pin and label; the others dim. */
+.stage:has(.card:hover, .card:focus-within) .office,
+.stage:has(.card:hover, .card:focus-within) .label {
+  opacity: 0.35;
+}
+
+.stage:has(.card[data-office="india"]:hover, .card[data-office="india"]:focus-within) [data-office="india"],
+.stage:has(.card[data-office="japan"]:hover, .card[data-office="japan"]:focus-within) [data-office="japan"],
+.stage:has(.card[data-office="usa"]:hover, .card[data-office="usa"]:focus-within) [data-office="usa"] {
+  opacity: 1;
+}
+
+.stage:has(.card[data-office="india"]:hover, .card[data-office="india"]:focus-within) .office[data-office="india"] :is(.pin, .glow),
+.stage:has(.card[data-office="japan"]:hover, .card[data-office="japan"]:focus-within) .office[data-office="japan"] :is(.pin, .glow),
+.stage:has(.card[data-office="usa"]:hover, .card[data-office="usa"]:focus-within) .office[data-office="usa"] :is(.pin, .glow) {
+  transform: scale(1.6);
+}
+
+.stage:has(.card[data-office="india"]:hover, .card[data-office="india"]:focus-within) .label[data-office="india"],
+.stage:has(.card[data-office="japan"]:hover, .card[data-office="japan"]:focus-within) .label[data-office="japan"],
+.stage:has(.card[data-office="usa"]:hover, .card[data-office="usa"]:focus-within) .label[data-office="usa"] {
+  background: var(--teal-light);
+  border-color: var(--teal-light);
+  color: var(--ink);
+}
+
+/* ── Office cards ── */
+.cards {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card {
+  position: relative;
+  padding: 28px 32px 30px;
+  transition: background 0.3s;
+}
+
+.card + .card {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Teal bar grows along the top edge on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--teal-light);
+  transition: width 0.35s ease;
+}
+
+.card:hover,
+.card:focus-within {
+  background: rgba(0, 214, 184, 0.05);
+}
+
+.card:hover::before,
+.card:focus-within::before {
+  width: 100%;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.num {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--teal-light);
+}
+
+.role {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.city {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.country {
+  font-size: 14px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.time {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 14px;
+}
+
+.time svg {
+  color: var(--teal-light);
+}
+
+.zone {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--teal-light);
+  text-decoration: none;
+  transition: gap 0.2s;
+}
+
+.directions:hover {
+  gap: 12px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 960px) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card + .card {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 760px) {
+  .mapWrap {
+    padding: 28px 12px 16px;
+  }
+
+  .label {
+    font-size: 9px;
+    padding: 3px 8px;
+    transform: translate(-50%, calc(-100% - 12px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .pulse {
+    animation: none;
+  }
+
+  .pulse {
+    opacity: 0;
+  }
+
+  .glow,
+  .pin,
+  .card::before {
+    transition: none;
+  }
+}

@@ -1,3 +1,4 @@
+import { Fragment, type ReactNode } from "react";
 import type { ArticleBlock } from "@/content/types";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./ArticleBody.module.css";
@@ -113,8 +114,12 @@ function Block({ block: b }: { block: ArticleBlock }) {
   }
 }
 
-/** Renders article blocks, grouping content into <section>s at each heading (for the in-page nav). */
-export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
+/**
+ * Renders article blocks, grouping content into <section>s at each heading (for the in-page nav).
+ * `afterFirstSection` is placed after the opening section (e.g. a cover image). Articles without
+ * headings have a single section, so there it goes after the opening paragraph instead.
+ */
+export function ArticleBody({ blocks, afterFirstSection }: { blocks: ArticleBlock[]; afterFirstSection?: ReactNode }) {
   const groups: Array<{ heading?: Extract<ArticleBlock, { type: "heading" }>; blocks: ArticleBlock[] }> = [];
   for (const b of blocks) {
     if (b.type === "heading") groups.push({ heading: b, blocks: [] });
@@ -124,28 +129,33 @@ export function ArticleBody({ blocks }: { blocks: ArticleBlock[] }) {
 
   return (
     <div className={styles.body}>
-      {groups.map((g, gi) =>
-        g.heading ? (
-          <section key={g.heading.id} id={g.heading.id} className={styles.section} aria-labelledby={`${g.heading.id}-heading`}>
-            <h2 id={`${g.heading.id}-heading`} className={styles.heading}>
-              {g.heading.text}
-            </h2>
-            {g.blocks.map((b, i) => (
-              <Block key={i} block={b} />
-            ))}
-          </section>
-        ) : (
-          <div key={`intro-${gi}`} className={styles.section}>
-            {g.blocks.map((b, i) => (
-              <Block key={i} block={b} />
-            ))}
-          </div>
-        ),
-      )}
+      {groups.map((g, gi) => (
+        <Fragment key={g.heading?.id ?? `intro-${gi}`}>
+          {g.heading ? (
+            <section id={g.heading.id} className={styles.section} aria-labelledby={`${g.heading.id}-heading`}>
+              <h2 id={`${g.heading.id}-heading`} className={styles.heading}>
+                {g.heading.text}
+              </h2>
+              {g.blocks.map((b, i) => (
+                <Block key={i} block={b} />
+              ))}
+            </section>
+          ) : (
+            <div className={styles.section}>
+              {g.blocks.map((b, i) => (
+                <Fragment key={i}>
+                  <Block block={b} />
+                  {groups.length === 1 && i === 0 && afterFirstSection}
+                </Fragment>
+              ))}
+            </div>
+          )}
+          {gi === 0 && groups.length > 1 && afterFirstSection}
+        </Fragment>
+      ))}
     </div>
   );
 }
 
 /** "On this page" entries for a list of blocks. */
-export const articleToc = (blocks: ArticleBlock[]) =>
-  blocks.flatMap((b) => (b.type === "heading" ? [{ id: b.id, label: b.text }] : []));
+export const articleToc = (blocks: ArticleBlock[]) => blocks.flatMap((b) => (b.type === "heading" ? [{ id: b.id, label: b.text }] : []));

@@ -16,7 +16,7 @@ const caseStudy: CaseStudy = {
   detail: {
     seoTitle: "Digital Transformation of Auditing Processes for a UAE-based Training & Auditing Firm - Terveystech",
     lede: "How we helped a UAE auditing firm eliminate manual paperwork, standardise field workflows, and reduce report turnaround from 3–5 days to under 60 seconds.",
-    cover: { src: "/images/case-studies/digital-transformation-of-auditing-processes-for-a-uae-based-training-auditing-firm.jpg", alt: "Inspector in a hard hat recording an audit on a tablet" },
+    cover: { src: "/images/case-studies/digital-transformation-of-auditing-processes-for-a-uae-based-training-auditing-firm.jpg", alt: "Inspector in a hard hat recording an audit on a tablet", width: 1600, height: 1064 },
     meta: {
       client: "UAE Training & Auditing Firm",
       industry: "Professional Services",

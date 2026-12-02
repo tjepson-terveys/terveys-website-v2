@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "AI Internal Policy Chatbot Using LLM and RAG - Terveystech",
     "cover": {
       "src": "/images/case-studies/case-study-ai-internal-policy-chatbot-using-llm-and-rag.png",
+      "width": 1024,
+      "height": 505,
       "alt": ""
     },
     "body": [

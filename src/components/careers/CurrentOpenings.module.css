@@ -1,6 +1,6 @@
 .section {
   padding: var(--section-y) var(--gutter);
-  background: #fff;
+  background: var(--bg-soft);
   border-top: 1px solid var(--border);
 }
 

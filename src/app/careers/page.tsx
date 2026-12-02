@@ -20,13 +20,13 @@ export default function CareersPage() {
     // data-solid-header: this page starts on white, so the site header renders solid from the top.
     <div data-solid-header="">
       <Overview />
+      <CurrentOpenings />
       <Values />
       <WhyChoose />
       <GrowCarousel />
       <GlobalPresence />
       <TeamSpeak />
       <LifeGallery />
-      <CurrentOpenings />
       <JoinCta />
       <Reveal />
     </div>

@@ -18,6 +18,8 @@ const caseStudy: CaseStudy = {
     "seoTitle": "Revolutionizing Clinical Practice with AI-Driven Decision Support - Terveystech",
     "cover": {
       "src": "/images/case-studies/revolutionizing-clinical-practice-with-ai-driven-decision-support.jpg",
+      "width": 1024,
+      "height": 640,
       "alt": ""
     },
     "body": [

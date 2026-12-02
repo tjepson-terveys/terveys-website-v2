@@ -20,60 +20,119 @@
   mask-image: linear-gradient(90deg, transparent 0%, #000 45%);
 }
 
+/* ── Two columns: brand | menus + certifications ── */
 .main {
   position: relative;
   z-index: 1;
-  padding: 64px var(--gutter) 72px;
+  padding: 72px var(--gutter) 56px;
 }
 
 .inner {
   max-width: var(--max-w);
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 80px;
 }
 
-.top {
+/* Column 1 — logo with the social icons underneath */
+.brand {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 24px;
-  margin-bottom: 88px;
+}
+
+/* "Connect With Us" */
+.contact {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contactList div {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.contactList dt {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.contactList a {
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.contactList a:hover {
+  color: var(--teal-light);
 }
 
 .social {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   list-style: none;
 }
 
 .social a {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  transition: color 0.2s, background 0.2s, border-color 0.2s;
 }
 
 .social a:hover {
   color: var(--teal-light);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(0, 214, 184, 0.5);
+  background: rgba(0, 214, 184, 0.08);
 }
 
+/* Column 2 — menus, then the ISO badges */
+.nav {
+  min-width: 0;
+}
+
+/* Columns size to their own content and spread across the full width,
+   so the gaps between them are equal whatever the menu contains. */
 .cols {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.3fr;
-  gap: 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
 }
 
+.cols > div {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Same small uppercase label as the site's eyebrows on dark sections */
 .colTitle {
-  font-size: 22px;
+  font-size: 13px;
   font-weight: 600;
-  color: #fff;
-  margin-bottom: 28px;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  margin-bottom: 20px;
+  line-height: 1.4;
 }
 
 .links {
@@ -84,8 +143,10 @@
 }
 
 .links a {
-  font-size: 16px;
-  color: #fff;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -94,29 +155,24 @@
   color: var(--teal-light);
 }
 
-.posts a {
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.45;
-}
-
 .badges {
   display: flex;
-  gap: 56px;
+  gap: 24px;
   align-items: center;
-  margin-top: 72px;
   flex-wrap: wrap;
   list-style: none;
+  margin-top: 40px;
 }
 
 /* CSS fallback badge — replaced by official artwork when `image` is set in footer.ts */
 .badge {
-  width: 112px;
-  height: 112px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   flex-shrink: 0;
   background: radial-gradient(circle, #1d3f78 0%, #142c57 70%);
-  border: 5px solid #d4a73a;
-  box-shadow: 0 0 0 3px #8a6a1e, 0 6px 18px rgba(0, 0, 0, 0.45);
+  border: 3px solid #d4a73a;
+  box-shadow: 0 0 0 2px #8a6a1e, 0 4px 12px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -127,104 +183,214 @@
 }
 
 .badge small {
-  font-size: 9px;
+  font-size: 6px;
   font-weight: 600;
   letter-spacing: 0.14em;
 }
 
 .badge strong {
-  font-size: 24px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.02em;
-  margin: 2px 0;
+  margin: 1px 0;
 }
 
 .badge em {
   font-style: normal;
-  font-size: 14px;
+  font-size: 10px;
   font-weight: 500;
 }
 
 .badgeImg {
-  width: 112px;
-  height: 112px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   display: block;
 }
 
-.backToTop {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 28px;
-  z-index: 2;
-  width: 52px;
-  height: 52px;
-  display: inline-flex;
+/* Clutch / Great Place To Work — after the ISO badges, set off by a thin divider */
+.awardsStart {
+  display: flex;
   align-items: center;
+  gap: 24px;
+}
+
+.awardsStart::before {
+  content: "";
+  width: 1px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.awardImg {
+  height: 72px;
+  width: auto;
+  display: block;
+}
+
+.awardLink {
+  display: block;
+  transition: opacity 0.2s;
+}
+
+.awardLink:hover {
+  opacity: 0.85;
+}
+
+/* Text badge until the official artwork is added */
+.award {
+  height: 72px;
+  min-width: 132px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  background: #2a2f36;
+  gap: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  line-height: 1.2;
+}
+
+.awardKicker {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-light);
+  white-space: nowrap;
+}
+
+.awardTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
   color: #fff;
-  text-decoration: none;
-  transition: background 0.2s;
 }
 
-.backToTop:hover {
-  background: var(--teal);
+.awardStars {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #f5b400;
 }
 
+.awardDetail {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Last row — same dark background, separated by a line ── */
 .bottom {
   position: relative;
   z-index: 1;
-  background: var(--teal-mid);
-  padding: 22px var(--gutter);
+  padding: 0 var(--gutter);
 }
 
 .bottomInner {
   max-width: var(--max-w);
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 8px 24px;
   flex-wrap: wrap;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .bottom a,
 .copy {
-  font-size: 16px;
-  color: #fff;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
 }
 
 .bottom a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 36px;
+  transition: color 0.2s;
 }
 
 .bottom a:hover {
   color: var(--teal-light);
 }
 
-@media (max-width: 1000px) {
-  .cols {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.copy {
+  margin-left: auto;
+}
+
+.bottom .backToTop {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  color: #fff;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.bottom .backToTop:hover {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+/* ── Responsive ── */
+/* Below 1200px the four menu columns need the full width: the brand block moves on top. */
+@media (max-width: 1200px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .postsCol {
-    grid-column: 1 / -1;
+  .brand {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Phones and email side by side under the logo row */
+  .contactList {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 10px 48px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .contactList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 24px;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
   }
 }
 
 @media (max-width: 560px) {
   .main {
-    padding-bottom: 96px;
+    padding-top: 56px;
   }
 
-  .top {
+  .brand {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 48px;
+  }
+
+  .contactList {
+    grid-template-columns: 1fr;
+  }
+
+  .links a {
+    white-space: normal;
   }
 
   .cols {
@@ -232,16 +398,37 @@
   }
 
   .badges {
-    gap: 24px;
+    gap: 16px;
   }
 
   .badge,
   .badgeImg {
-    width: 92px;
-    height: 92px;
+    width: 64px;
+    height: 64px;
   }
 
   .badge strong {
-    font-size: 20px;
+    font-size: 14px;
+  }
+
+  /* Awards wrap to their own line on phones; no divider needed */
+  .awardsStart::before {
+    display: none;
+  }
+
+  .awardImg,
+  .award {
+    height: 64px;
+  }
+
+  .copy {
+    margin-left: 0;
+    order: 3;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+
+  .bottom .backToTop {
+    margin-left: auto;
   }
 }

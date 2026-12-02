@@ -117,11 +117,6 @@
   flex-shrink: 0;
 }
 
-.iconLg {
-  width: 48px;
-  height: 48px;
-}
-
 /* ── Locations + form ── */
 .main {
   padding: var(--section-y) var(--gutter);
@@ -159,20 +154,64 @@
 }
 
 .locationCard {
-  display: flex;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
   background: #fff;
   border: 1px solid var(--border);
-  padding: 26px 24px;
-  transition: border-color 0.25s, transform 0.25s;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
 }
 
 .locationCard:hover {
   border-color: rgba(5, 99, 109, 0.35);
   transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(5, 99, 109, 0.08);
+}
+
+/* City thumbnail */
+.cityPhoto {
+  position: relative;
+  min-height: 160px;
+  overflow: hidden;
+  background: #0b2a30;
+}
+
+.cityPhoto img {
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.locationCard:hover .cityPhoto img {
+  transform: scale(1.06);
+}
+
+.cityPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(3, 22, 28, 0.75) 0%, transparent 55%);
+}
+
+.cityName {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  z-index: 1;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.locationBody {
+  padding: 22px 24px 16px;
+  min-width: 0;
 }
 
 .country {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -210,92 +249,10 @@
   color: var(--teal);
 }
 
-/* ── Offices strip ── */
-.maps {
-  padding: var(--section-y) var(--gutter);
-  background: var(--bg-soft);
-  border-top: 1px solid var(--border);
-}
-
-.mapsHeader {
-  margin-bottom: 40px;
-}
-
-.mapsSub {
-  font-size: 16px;
-  color: var(--sub);
-}
-
-.mapGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  list-style: none;
-}
-
-.mapCard {
-  background: #fff;
-  border: 1px solid var(--border);
-  overflow: hidden;
-  transition: border-color 0.25s, transform 0.25s;
-}
-
-.mapCard:hover {
-  border-color: rgba(5, 99, 109, 0.35);
-  transform: translateY(-3px);
-}
-
-.mapPlaceholder {
-  position: relative;
-  height: 200px;
-  background: linear-gradient(135deg, var(--teal-xlight) 0%, #d0f0ed 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: var(--teal);
-}
-
-.mapPlaceholder::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(0, 214, 184, 0.12) 0%, transparent 70%);
-}
-
-.mapPlaceholder span {
-  position: relative;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.mapBody {
-  padding: 22px 24px 26px;
-}
-
-.mapBody h3 {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 6px;
-}
-
-.mapBody p {
-  font-size: 14px;
-  color: var(--sub);
-  line-height: 1.6;
-}
-
 @media (max-width: 960px) {
   .mainGrid {
     grid-template-columns: 1fr;
     gap: 56px;
-  }
-
-  .mapGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -310,7 +267,12 @@
     align-items: flex-start;
   }
 
-  .mapGrid {
+  .locationCard {
     grid-template-columns: 1fr;
+  }
+
+  .cityPhoto {
+    min-height: 0;
+    aspect-ratio: 16 / 8;
   }
 }

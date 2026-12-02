@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { careersAnchors, currentOpenings, joinCta, openPositionsLink, overview, values, whyChoose } from "@/content/careers";
+import { careersAnchors, currentOpenings, joinCta, lifePage, openPositionsLink, overview, values, whyChoose } from "@/content/careers";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Careers.module.css";
@@ -40,6 +40,41 @@ export function Overview() {
         </div>
         <div className={styles.overviewPhoto} data-reveal="">
           <Image src={overview.image.src} alt={overview.image.alt} fill sizes="(max-width: 900px) 100vw, 580px" preload />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Life at Terveys hero — same dark treatment and layout as the Job Openings hero. */
+export function LifeHero() {
+  const { hero } = lifePage;
+  const openRoles = currentOpenings.jobs.length;
+  return (
+    <section className={styles.overview} aria-labelledby="life-title" data-surface="dark">
+      <div className={`section-wrap ${styles.overviewGrid}`}>
+        <div data-reveal="">
+          {openRoles > 0 && (
+            <Link href={openPositionsLink.href} className={styles.hiring}>
+              <span className={styles.hiringDot} aria-hidden="true" />
+              {overview.hiring.label(openRoles)}
+              <Icon name="arrowRight" size={15} />
+            </Link>
+          )}
+          <p className="section-eyebrow">{hero.eyebrow}</p>
+          <h1 id="life-title" className={styles.overviewTitle}>
+            {hero.title}
+          </h1>
+          <p className={styles.overviewBody}>{hero.lead}</p>
+          <div className={styles.overviewActions}>
+            <Link href={openPositionsLink.href} className="btn btn-white">
+              {overview.hiring.cta}
+              <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
+        </div>
+        <div className={styles.overviewPhoto} data-reveal="">
+          <Image src={hero.image.src} alt={hero.image.alt} fill sizes="(max-width: 900px) 100vw, 580px" preload />
         </div>
       </div>
     </section>

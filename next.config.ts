@@ -26,13 +26,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // Careers is a single page now; old sub-pages and current-site URLs land on its sections.
-      { source: "/careers/openings", destination: "/careers/#current-openings", permanent: true },
-      { source: "/careers/life-at-terveys", destination: "/careers/#life-at-terveys", permanent: true },
-      { source: "/job-openings", destination: "/careers/#current-openings", permanent: true },
-      { source: "/jobs/:slug", destination: "/careers/#current-openings", permanent: true },
+      // Careers is two pages at the current site's URLs (/job-openings/, /life-at-terveys/).
+      // The interim /careers URLs and the old per-job pages land on them.
+      { source: "/careers", destination: "/job-openings/", permanent: true },
+      { source: "/careers/openings", destination: "/job-openings/#current-openings", permanent: true },
+      { source: "/careers/life-at-terveys", destination: "/life-at-terveys/", permanent: true },
+      { source: "/jobs/:slug", destination: "/job-openings/#current-openings", permanent: true },
       { source: "/about-us", destination: "/about/", permanent: true },
-      { source: "/life-at-terveys", destination: "/careers/#life-at-terveys", permanent: true },
 
       // Case studies: keep WordPress pagination/category URLs working.
       { source: "/case-studies/page/:n", destination: "/case-studies/", permanent: true },

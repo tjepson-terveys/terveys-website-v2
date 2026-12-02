@@ -1,5 +1,6 @@
 import type { ContentImage } from "./types";
 import { segments, segmentDeepLink, type SegmentId } from "./healthcare";
+import { jobOpeningsPage, lifePage } from "./careers";
 import { serviceHref, services } from "./services";
 
 export type NavLink = {
@@ -73,7 +74,22 @@ export const mainNav: NavItem[] = [
     },
   },
   { kind: "link", label: "About Us", href: "/about" },
-  { kind: "link", label: "Careers", href: "/careers" },
+  {
+    kind: "mega",
+    id: "careers",
+    label: "Careers",
+    title: "Careers",
+    links: [
+      { label: "Job Openings", href: jobOpeningsPage.path },
+      { label: "Life at Terveys", href: lifePage.path },
+    ],
+    feature: {
+      href: jobOpeningsPage.path,
+      image: { src: "/images/life/team-photo.jpg", alt: "" },
+      kicker: "We're hiring",
+      text: "Join a team building technology that improves healthcare — in India, Japan and the USA.",
+    },
+  },
 ];
 
 export const mobileMenu = {

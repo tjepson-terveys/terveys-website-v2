@@ -2,7 +2,7 @@ import type { CtaLink, Rich } from "./types";
 
 /**
  * Site-wide call to action, shown above the footer on every page except those in `hiddenOn`
- * (Careers has its own "join us" call to action).
+ * (the careers pages have their own "join us" call to action).
  */
 export const consultationCta: {
   id: string;
@@ -17,7 +17,7 @@ export const consultationCta: {
   backgroundImage: string;
 } = {
   id: "contact",
-  hiddenOn: ["/careers"],
+  hiddenOn: ["/job-openings", "/life-at-terveys"],
   eyebrow: "Let's Talk",
   heading: [{ text: "Building something" }, { text: "for healthcare?", br: true, accent: true }],
   body: [

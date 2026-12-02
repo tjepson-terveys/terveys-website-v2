@@ -11,21 +11,42 @@ import type { ContentImage, LinkItem } from "./types";
  * - All numbers (500+, 24/7) and every named employee quote are unverified placeholders.
  */
 
-export const careersPage = {
-  path: "/careers",
-  metaTitle: "Careers",
+/*
+ * Careers is two pages, at the same URLs as the current site:
+ *   /job-openings/     — hero, openings, why join, growth, global presence
+ *   /life-at-terveys/  — hero, photo gallery, team quotes, values, join call to action
+ * The old /careers URL redirects to /job-openings/ (next.config.ts).
+ */
+export const jobOpeningsPage = {
+  path: "/job-openings/",
+  /** Same page title as the current site. */
+  metaTitle: "Become a Part of the Terveys Family",
   metaDescription:
-    "Join a team of inventors, strategists and creative thinkers. Explore careers at Terveystech across our India, Japan and USA offices.",
+    "Explore job openings at Terveystech across our India, Japan and USA offices and join a team of inventors, strategists and creative thinkers.",
 };
 
-/** Section anchors on the careers page (used by the footer and buttons). */
+export const lifePage = {
+  path: "/life-at-terveys/",
+  metaTitle: "Life At Terveys",
+  metaDescription:
+    "Life at Terveys: our team, our values and the moments we share — work or fun, there's always something happening at Terveys.",
+  hero: {
+    eyebrow: "Careers",
+    title: "Life At Terveys",
+    /** Same intro line as the current site. */
+    lead: "Are you a team player looking to carve out an impactful career for yourself? Then come join us.",
+    image: { src: "/images/life/team-photo.jpg", alt: "Large group of Terveys colleagues posing together in the office" } satisfies ContentImage,
+  },
+};
+
+/** Section anchors (used by the footer and buttons). */
 export const careersAnchors = { openings: "current-openings", life: "life-at-terveys" } as const;
 
 /** Where every "open positions / apply" button points. */
-export const openPositionsLink: LinkItem = { label: "Job Openings", href: `/careers#${careersAnchors.openings}` };
+export const openPositionsLink: LinkItem = { label: "Job Openings", href: `${jobOpeningsPage.path}#${careersAnchors.openings}` };
 
 export const overview = {
-  eyebrow: "Overview",
+  eyebrow: "Job Openings",
   heading: "Where ambition, ingenuity and teamwork create boundless impact",
   body: "We're inventors and strategists. Practical problem solvers and creative thinkers—and we're always looking for fellow visionaries who aren't afraid to take risks. We're teammates who celebrate a diverse and inclusive workplace. Who listen to one another, and view learning as a life-long journey.",
   highlight:
@@ -138,21 +159,21 @@ export const grow = {
       tag: "Garage Ventures",
       title: "Fuel for the brightest ideas",
       body: "Our employees continually expand their abilities and outdo their own best thinking—leading to products and tools that will significantly improve the world. We foster entrepreneurship through the Terveystech Garage Ventures program, a unique funding model designed to help our team members bring their most innovative ideas to market.",
-      href: `/careers#${careersAnchors.life}`,
+      href: lifePage.path,
       image: { src: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80", alt: "" },
     },
     {
       tag: "Learning & Development",
       title: "Master your craft, then go further",
       body: "From certification sponsorships to dedicated learning time and internal academies, we invest deeply in your skills. Whether you want to specialise deeply or broaden your expertise across health plan operations, technology, or analytics — the path is yours to shape.",
-      href: `/careers#${careersAnchors.life}`,
+      href: lifePage.path,
       image: { src: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=1200&q=80", alt: "" },
     },
     {
       tag: "Career Mobility",
       title: "Move up, across, or into something new",
       body: "At Terveystech, career progression isn't a ladder — it's a lattice. Internal mobility is actively encouraged. Our people regularly move between teams, business units, and even geographies, building breadth and depth that makes them truly exceptional professionals.",
-      href: `/careers#${careersAnchors.life}`,
+      href: lifePage.path,
       image: { src: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80", alt: "" },
     },
   ] satisfies Array<{ tag: string; title: string; body: string; href: string; image: ContentImage }>,
@@ -268,7 +289,7 @@ export const lifeAtTerveys: {
   photos: LifePhoto[];
   seeMore: { label: string; href: string; image: string };
 } = {
-  eyebrow: "Life at Terveys",
+  eyebrow: "Gallery",
   heading: "This Is the Place to Be!",
   sub: "Work or fun, you'll always find excitement at Terveys. Step in and live the Terveys way.",
   regionLabel: "Life at Terveys photo gallery",

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { segments, segmentPageHref } from "@/content/healthcare";
 import { aboutPage } from "@/content/about";
 import { blogHref, blogIndexPath, blogPosts } from "@/content/blog";
-import { careersPage } from "@/content/careers";
+import { jobOpeningsPage, lifePage } from "@/content/careers";
 import { caseStudiesIndexPath, caseStudiesWithDetail } from "@/content/caseStudies";
 import { contactPage } from "@/content/contact";
 import { newsHref, newsIndexPath, newsItems } from "@/content/news";
@@ -17,7 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     contactPage.path,
-    careersPage.path,
+    jobOpeningsPage.path,
+    lifePage.path,
     aboutPage.path,
     caseStudiesIndexPath,
     blogIndexPath,

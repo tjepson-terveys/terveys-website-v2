@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     description: site.description,
     images: [site.ogImage],
   },
-  // TODO: placeholder favicon — replace public/favicon.svg with the brand mark.
+  // Brand mark: the logo's "t" on the site's dark navy.
   icons: { icon: "/favicon.svg" },
 };
 

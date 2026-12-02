@@ -9,10 +9,7 @@ type LogoProps = {
   onMouseEnter?: () => void;
 };
 
-/**
- * Site logo. Renders the text wordmark until `site.logo.image` is set,
- * then renders that SVG/image instead.
- */
+/** Site logo: the brand SVG from `site.logo.image` (text wordmark only as a fallback). */
 export function Logo({ variant, onClick, onMouseEnter }: LogoProps) {
   const { image, header, footer } = site.logo;
   const className = variant === "header" ? styles.header : styles.footer;

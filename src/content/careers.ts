@@ -186,14 +186,21 @@ export type Speaker = {
 export const teamSpeak: {
   eyebrow: string;
   heading: string;
+  sub: string;
   cta: string;
-  showLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  /** Read before "2 of 5" by screen readers. */
+  counterLabel: string;
   speakers: Speaker[];
 } = {
   eyebrow: "Team Speak",
   heading: "Voices from our team",
+  sub: "Hear from the people who build, design and deliver at Terveystech every day.",
   cta: "Check Out Our Open Positions",
-  showLabel: "Show quote from",
+  prevLabel: "Previous quote",
+  nextLabel: "Next quote",
+  counterLabel: "Quote",
   /*
    * TODO: TEMPLATE TEXT — these five named quotes are placeholders from the design.
    * Replace with real, approved quotes from current employees (with their consent) before launch.
@@ -240,15 +247,24 @@ export const joinCta = {
 };
 
 /* ── Life at Terveys (photo gallery) — copy from terveystech.com/life-at-terveys ── */
-export type LifePhoto = { src: string; alt: string; caption: string };
+export type LifePhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Spans two columns in the gallery grid (use for wide group shots). */
+  wide?: boolean;
+};
 
 export const lifeAtTerveys: {
   eyebrow: string;
   heading: string;
   sub: string;
   regionLabel: string;
+  /** Tile button label, followed by the caption. */
+  openLabel: string;
   prevLabel: string;
   nextLabel: string;
+  closeLabel: string;
   photos: LifePhoto[];
   seeMore: { label: string; href: string; image: string };
 } = {
@@ -256,18 +272,20 @@ export const lifeAtTerveys: {
   heading: "This Is the Place to Be!",
   sub: "Work or fun, you'll always find excitement at Terveys. Step in and live the Terveys way.",
   regionLabel: "Life at Terveys photo gallery",
-  prevLabel: "Scroll photos left",
-  nextLabel: "Scroll photos right",
+  openLabel: "View larger photo:",
+  prevLabel: "Previous photo",
+  nextLabel: "Next photo",
+  closeLabel: "Close photo viewer",
   // Photos from the current terveystech.com Life at Terveys page. TODO: confirm captions; add more photos here.
   photos: [
-    { src: "/images/life/stage-dance.jpg", alt: "Team members dancing on stage under coloured lights", caption: "On stage" },
+    { src: "/images/life/stage-dance.jpg", alt: "Team members dancing on stage under coloured lights", caption: "On stage", wide: true },
     { src: "/images/life/christmas-frame.jpg", alt: "Colleagues in Santa hats posing in a Merry Christmas photo frame", caption: "Christmas" },
     { src: "/images/life/team-office.jpg", alt: "Smiling team members together in the office", caption: "Team moments" },
     { src: "/images/life/halloween.jpg", alt: "Team group photo in Halloween costumes, in black and white", caption: "Halloween" },
     { src: "/images/life/on-stage-music.jpg", alt: "Two colleagues performing a song with a guitar on stage", caption: "Music on stage" },
     { src: "/images/life/christmas-santa.jpg", alt: "Santa Claus celebrating with colleagues in the office", caption: "Christmas" },
     { src: "/images/life/office-celebration.jpg", alt: "Team gathered in the office with orange, white and green balloons", caption: "Office celebration" },
-    { src: "/images/life/tokyo-office.jpg", alt: "Meeting in the Terveys Technology Solutions Tokyo office", caption: "Tokyo office" },
+    { src: "/images/life/tokyo-office.jpg", alt: "Meeting in the Terveys Technology Solutions Tokyo office", caption: "Tokyo office", wide: true },
     { src: "/images/life/team-photo.jpg", alt: "Large group of colleagues posing together in the office", caption: "Team day" },
   ],
   seeMore: { label: "See more events", href: "/news-events/", image: "/images/life/marathon.jpg" },

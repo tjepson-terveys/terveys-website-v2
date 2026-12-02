@@ -1,123 +1,118 @@
 .section {
-  /* No side padding: the strip runs to the window edge. */
-  --edge: max(var(--gutter), calc((100% - var(--max-w)) / 2));
-  padding: var(--section-y) 0;
+  padding: var(--section-y) var(--gutter);
   background: var(--bg-soft);
   border-top: 1px solid var(--border);
-  overflow: hidden;
-}
-
-.headOuter {
-  padding: 0 var(--gutter);
-  margin-bottom: 40px;
 }
 
 .head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 24px;
+  margin-bottom: 40px;
 }
 
-.nav {
-  display: flex;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.navBtn {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: 1px solid var(--border-md);
-  background: #fff;
-  color: var(--ink);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s, border-color 0.2s, color 0.2s, opacity 0.2s;
-}
-
-.navBtn:hover:not(:disabled) {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #fff;
-}
-
-.navBtn:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.track {
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 var(--edge);
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-
-.track::-webkit-scrollbar {
-  display: none;
-}
-
-.track:focus-visible {
-  outline-offset: -3px;
-}
-
-.list {
+/* ── Photo grid: all photos at once, two rows on desktop ──
+   6 columns: row 1 = wide + 4, row 2 = 3 + wide + "see more". */
+.grid {
   list-style: none;
-  display: flex;
-  gap: 16px;
-  padding: 4px var(--edge);
-  width: max-content;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 200px;
+  grid-auto-flow: dense;
+  gap: 12px;
 }
 
-.card {
+.tile {
   position: relative;
-  flex: 0 0 auto;
-  height: clamp(240px, 30vw, 380px);
-  aspect-ratio: 16 / 10;
   overflow: hidden;
-  scroll-snap-align: start;
   background: #0b2a30;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.tileBtn {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.tileBtn:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: -3px;
 }
 
 .img {
   object-fit: cover;
-  transition: transform 0.8s ease;
+  transition: transform 0.7s ease;
 }
 
-.card:hover .img {
-  transform: scale(1.04);
+.tile:hover .img {
+  transform: scale(1.06);
 }
 
-.card::after {
+.tileBtn::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, rgba(3, 22, 28, 0.55) 0%, transparent 40%);
-  pointer-events: none;
+  background: linear-gradient(0deg, rgba(3, 22, 28, 0.7) 0%, transparent 45%);
+  opacity: 0.85;
+  transition: opacity 0.3s;
+}
+
+.tile:hover .tileBtn::after {
+  opacity: 1;
 }
 
 .caption {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 12px;
+  bottom: 10px;
+  right: 44px;
   z-index: 1;
-  padding: 6px 12px;
-  border-radius: var(--r-pill);
-  background: rgba(7, 16, 24, 0.6);
-  backdrop-filter: blur(6px);
   color: #fff;
   font-size: 13px;
   font-weight: 500;
+  text-align: left;
+  line-height: 1.3;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
 }
 
-/* Final "See more" card */
+/* Small magnifier that appears on hover */
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.tile:hover .zoom,
+.tileBtn:focus-visible .zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* Final "See more events" tile */
 .more::after {
-  background: linear-gradient(0deg, rgba(4, 52, 60, 0.92) 0%, rgba(5, 99, 109, 0.6) 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(4, 52, 60, 0.94) 0%, rgba(5, 99, 109, 0.7) 100%);
+  pointer-events: none;
 }
 
 .moreLink {
@@ -125,18 +120,21 @@
   inset: 0;
   z-index: 1;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
+  padding: 12px;
   color: #fff;
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
   text-decoration: none;
 }
 
 .moreArrow {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.5);
   display: inline-flex;
@@ -158,21 +156,172 @@
   outline-offset: -6px;
 }
 
+/* ── Viewer (native <dialog>) ── */
+.viewer {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(3, 8, 12, 0.94);
+  color: #fff;
+}
+
+.viewer::backdrop {
+  background: rgba(3, 8, 12, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.viewer[open] {
+  animation: viewerIn 0.25s ease;
+}
+
+@keyframes viewerIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.viewerInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 96px 32px;
+}
+
+.viewerFigure {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1200px;
+}
+
+.viewerMedia {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.viewerImg {
+  object-fit: contain;
+  animation: viewerIn 0.3s ease;
+}
+
+.viewerBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-size: 15px;
+}
+
+.viewerCaption {
+  font-weight: 500;
+}
+
+.viewerCount {
+  color: rgba(255, 255, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewerBtn {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.viewerBtn:hover {
+  background: var(--teal-light);
+  border-color: var(--teal-light);
+  color: var(--ink);
+}
+
+.viewerBtn:focus-visible {
+  outline: 2px solid var(--teal-light);
+  outline-offset: 3px;
+}
+
+.viewerPrev {
+  left: 24px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.viewerNext {
+  right: 24px;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.viewerClose {
+  top: 16px;
+  right: 24px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1000px) {
+  /* 4 columns: wide + 2 / 4 / wide + 2 */
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 180px;
+  }
+}
+
 @media (max-width: 640px) {
-  .head {
-    flex-direction: column;
-    align-items: flex-start;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 150px;
+    gap: 8px;
   }
 
-  .card {
-    height: auto;
-    width: 82vw;
+  .zoom {
+    display: none;
+  }
+
+  .viewerInner {
+    padding: 72px 16px 24px;
+  }
+
+  .viewerPrev,
+  .viewerNext {
+    top: auto;
+    bottom: 20px;
+    translate: none;
+  }
+
+  .viewerBar {
+    padding: 0 64px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .img,
+  .zoom,
   .moreArrow {
     transition: none;
+  }
+
+  .viewer[open],
+  .viewerImg {
+    animation: none;
   }
 }

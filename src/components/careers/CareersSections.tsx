@@ -9,7 +9,7 @@ export function Overview() {
   const openRoles = currentOpenings.jobs.length;
   const openingsHref = `#${careersAnchors.openings}`;
   return (
-    <section className={styles.overview} aria-labelledby="careers-title">
+    <section className={styles.overview} aria-labelledby="careers-title" data-surface="dark">
       <div className={`section-wrap ${styles.overviewGrid}`}>
         <div data-reveal="">
           {openRoles > 0 && (
@@ -27,7 +27,7 @@ export function Overview() {
           <p className={styles.overviewHighlight}>{overview.highlight}</p>
           <div className={styles.overviewActions}>
             {openRoles > 0 && (
-              <a href={openingsHref} className="btn btn-teal">
+              <a href={openingsHref} className="btn btn-white">
                 {overview.hiring.cta}
                 <Icon name="arrowRight" size={16} />
               </a>
@@ -88,7 +88,7 @@ export function Values() {
 
 export function WhyChoose() {
   return (
-    <section className={styles.why} id="why" aria-labelledby="why-heading">
+    <section className={`${styles.why} ${styles.dark}`} id="why" aria-labelledby="why-heading" data-surface="dark">
       <div className="section-wrap">
         <div className={styles.whyHead} data-reveal="">
           <p className="section-eyebrow">{whyChoose.eyebrow}</p>
@@ -125,14 +125,14 @@ export function WhyChoose() {
 
 export function JoinCta() {
   return (
-    <section className={styles.join} aria-labelledby="join-heading">
+    <section className={`${styles.join} ${styles.dark}`} aria-labelledby="join-heading" data-surface="dark">
       <div className={`section-wrap ${styles.joinInner}`} data-reveal="">
         <p className="section-eyebrow">{joinCta.eyebrow}</p>
         <h2 id="join-heading" className="section-heading">
           {joinCta.heading}
         </h2>
         <p className={styles.joinSub}>{joinCta.sub}</p>
-        <Button href={openPositionsLink.href} variant="teal">
+        <Button href={openPositionsLink.href} variant="white">
           {joinCta.button}
           <Icon name="arrowRight" size={16} />
         </Button>

@@ -17,18 +17,19 @@ export const metadata: Metadata = {
 
 export default function CareersPage() {
   return (
-    // data-solid-header: this page starts on white, so the site header renders solid from the top.
-    <div data-solid-header="">
+    // Dark and light sections alternate; the page opens on a dark hero (transparent header)
+    // and the dark "Join us" band flows into the footer.
+    <>
       <Overview />
       <CurrentOpenings />
-      <Values />
       <WhyChoose />
+      <Values />
+      <TeamSpeak />
       <GrowCarousel />
       <GlobalPresence />
-      <TeamSpeak />
       <LifeGallery />
       <JoinCta />
       <Reveal />
-    </div>
+    </>
   );
 }

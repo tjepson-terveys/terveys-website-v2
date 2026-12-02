@@ -1,13 +1,57 @@
 /* ════════════════════════════════
-   OVERVIEW (first section — clears the solid header)
+   Dark sections — shared heading colours (Why Choose Us, Join)
+════════════════════════════════ */
+.dark {
+  position: relative;
+  color: #fff;
+}
+
+.dark :global(.section-eyebrow) {
+  color: var(--teal-light);
+}
+
+.dark :global(.section-heading) {
+  color: #fff;
+}
+
+.dark :global(.section-sub) {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ════════════════════════════════
+   OVERVIEW — dark hero under the transparent header
 ════════════════════════════════ */
 .overview {
+  position: relative;
+  overflow: hidden;
   padding: calc(var(--header-h) + 72px) var(--gutter) var(--section-y);
-  background: #fff;
-  border-bottom: 1px solid var(--border);
+  background: var(--bg-dark-intro);
+  color: #fff;
+}
+
+/* Teal glow + faint grid, as on the other dark heroes */
+.overview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(640px 460px at 85% 20%, rgba(5, 99, 109, 0.45), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0 0 / 56px 56px;
+  mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+  pointer-events: none;
+}
+
+.overview :global(.section-eyebrow) {
+  color: var(--teal-light);
+}
+
+.overview :global(.btn-text) {
+  color: var(--teal-light);
 }
 
 .overviewGrid {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 72px;
@@ -17,7 +61,7 @@
 .overviewTitle {
   font-size: clamp(34px, 4vw, 54px);
   font-weight: 400;
-  color: var(--ink);
+  color: #fff;
   line-height: 1.12;
   letter-spacing: -0.025em;
   margin-bottom: 28px;
@@ -25,7 +69,7 @@
 
 .overviewBody {
   font-size: 16px;
-  color: var(--sub);
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.8;
   margin-bottom: 20px;
 }
@@ -33,7 +77,7 @@
 .overviewHighlight {
   font-size: 16px;
   font-weight: 500;
-  color: var(--teal);
+  color: var(--teal-light);
   line-height: 1.8;
   margin-bottom: 20px;
 }
@@ -54,9 +98,9 @@
   padding: 8px 16px;
   margin-bottom: 22px;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(5, 99, 109, 0.25);
-  background: var(--teal-xlight);
-  color: var(--teal-mid);
+  border: 1px solid rgba(0, 214, 184, 0.35);
+  background: rgba(0, 214, 184, 0.08);
+  color: var(--teal-light);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -64,8 +108,8 @@
 }
 
 .hiring:hover {
-  border-color: var(--teal);
-  background: #d4eef1;
+  border-color: var(--teal-light);
+  background: rgba(0, 214, 184, 0.16);
   gap: 14px;
 }
 
@@ -74,7 +118,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #12a89a;
+  background: var(--teal-light);
 }
 
 .hiringDot::after {
@@ -82,7 +126,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #12a89a;
+  background: var(--teal-light);
   animation: hiringPing 2s ease-out infinite;
 }
 
@@ -108,6 +152,8 @@
   aspect-ratio: 5 / 4;
   overflow: hidden;
   background: #0b2a30;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
 }
 
 .overviewPhoto img {
@@ -196,8 +242,7 @@
 ════════════════════════════════ */
 .why {
   padding: var(--section-y) var(--gutter);
-  background: var(--bg-soft);
-  border-top: 1px solid var(--border);
+  background: #0c1015;
 }
 
 .whyHead {
@@ -213,14 +258,14 @@
 }
 
 .whyCard {
-  background: #fff;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   padding: 36px 32px;
   transition: border-color 0.25s, transform 0.25s;
 }
 
 .whyCard:hover {
-  border-color: rgba(5, 99, 109, 0.35);
+  border-color: rgba(0, 214, 184, 0.4);
   transform: translateY(-3px);
 }
 
@@ -228,8 +273,8 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--teal-xlight);
-  color: var(--teal);
+  background: rgba(0, 214, 184, 0.1);
+  color: var(--teal-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -239,13 +284,13 @@
 .whyTitle {
   font-size: 18px;
   font-weight: 500;
-  color: var(--ink);
+  color: #fff;
   margin-bottom: 8px;
 }
 
 .whyText {
   font-size: 14px;
-  color: var(--sub);
+  color: rgba(255, 255, 255, 0.68);
   line-height: 1.7;
 }
 
@@ -282,20 +327,47 @@
 /* ════════════════════════════════
    JOIN CTA
 ════════════════════════════════ */
+/* Same base as the footer, so the band flows straight into it */
 .join {
   padding: var(--section-y) var(--gutter);
-  background: var(--bg-soft);
-  border-top: 1px solid var(--border);
+  background: var(--bg-footer);
   text-align: center;
+  overflow: hidden;
+}
+
+.join::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 214, 184, 0.7) 50%, transparent 100%);
+  box-shadow: 0 0 24px 2px rgba(0, 214, 184, 0.3);
+}
+
+.join::after {
+  content: "";
+  position: absolute;
+  top: -220px;
+  left: 50%;
+  translate: -50% 0;
+  width: 760px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(5, 99, 109, 0.4) 0%, transparent 65%);
+  pointer-events: none;
 }
 
 .joinInner {
+  position: relative;
+  z-index: 1;
   max-width: 620px;
 }
 
 .joinSub {
   font-size: 17px;
-  color: var(--sub);
+  color: rgba(255, 255, 255, 0.72);
   line-height: 1.7;
   margin: 16px auto 36px;
 }

@@ -1,25 +1,42 @@
 import Image from "next/image";
 import Link from "next/link";
-import { joinCta, openPositionsLink, overview, values, whyChoose } from "@/content/careers";
+import { careersAnchors, currentOpenings, joinCta, openPositionsLink, overview, values, whyChoose } from "@/content/careers";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import styles from "./Careers.module.css";
 
 export function Overview() {
+  const openRoles = currentOpenings.jobs.length;
+  const openingsHref = `#${careersAnchors.openings}`;
   return (
     <section className={styles.overview} aria-labelledby="careers-title">
       <div className={`section-wrap ${styles.overviewGrid}`}>
         <div data-reveal="">
+          {openRoles > 0 && (
+            <a href={openingsHref} className={styles.hiring}>
+              <span className={styles.hiringDot} aria-hidden="true" />
+              {overview.hiring.label(openRoles)}
+              <Icon name="arrowRight" size={15} />
+            </a>
+          )}
           <p className="section-eyebrow">{overview.eyebrow}</p>
           <h1 id="careers-title" className={styles.overviewTitle}>
             {overview.heading}
           </h1>
           <p className={styles.overviewBody}>{overview.body}</p>
           <p className={styles.overviewHighlight}>{overview.highlight}</p>
-          <Link href={overview.cta.href} className="btn-text">
-            {overview.cta.label}
-            <Icon name="arrowRight" size={16} />
-          </Link>
+          <div className={styles.overviewActions}>
+            {openRoles > 0 && (
+              <a href={openingsHref} className="btn btn-teal">
+                {overview.hiring.cta}
+                <Icon name="arrowRight" size={16} />
+              </a>
+            )}
+            <Link href={overview.cta.href} className="btn-text">
+              {overview.cta.label}
+              <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
         </div>
         <div className={styles.overviewPhoto} data-reveal="">
           <Image src={overview.image.src} alt={overview.image.alt} fill sizes="(max-width: 900px) 100vw, 580px" preload />
